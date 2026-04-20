@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import ContactSection from '../components/ContactSection'
-
+import { useState, type FormEvent } from "react";
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -18,7 +16,7 @@ export default function ContactPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     // در اینجا می‌توانید لاجیک ارسال فرم (مثل اتصال به ایمیل یا API) را اضافه کنید

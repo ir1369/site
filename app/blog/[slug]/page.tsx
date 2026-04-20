@@ -2,12 +2,12 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { BLOG_POSTS } from '../../lib/blog-data';
 
-// ۱. تولید متادیتای داینامیک برای سئو
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export function generateStaticParams() {
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+}
 
-  const resolvedParams = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === resolvedParams.slug);
-  console.log(post);
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
 
   if (!post) {
     return { title: 'پست یافت نشد' };
@@ -16,13 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${post.title} | وبلاگ من`,
     description: post.excerpt,
-    // در صورت داشتن تصاویر، می‌توانید OpenGraph را هم اینجا اضافه کنید
   };
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const resolvedParams = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === resolvedParams.slug);
+export default function BlogPostPage({ params }: { params: { slug: string } }) {
+  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
 
   if (!post) {
     notFound();

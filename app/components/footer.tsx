@@ -46,7 +46,7 @@ export default function Footer() {
 
           {/* Contact Button */}
           <Link 
-            href="/contact"
+            href="/contact-info"
             className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-950 rounded-2xl overflow-hidden transition-transform hover:scale-105 active:scale-95"
           >
             <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

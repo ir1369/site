@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type ChangeEvent } from 'react';
 import { BLOG_POSTS } from '../lib/blog-data';
 
 const POSTS_PER_PAGE = 6;
@@ -27,7 +27,7 @@ export default function BlogPage() {
   }, [filteredPosts, currentPage]);
 
   // هندل کردن تغییر جستجو
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
